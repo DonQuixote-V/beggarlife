@@ -1,0 +1,570 @@
+body {
+  margin:0;
+  overflow:hidden;
+  background:black;
+  font-family:sans-serif;
+}
+
+#hint {
+  position:fixed;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%);
+  color:white;
+  opacity:0.7;
+  display:none;
+}
+
+#dialog {
+  position:fixed;
+  bottom:60px;
+  left:50%;
+  transform:translateX(-50%);
+  color:white;
+}
+
+#fade {
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:black;
+  opacity:0;
+  pointer-events:none;
+  transition: opacity 0.8s;
+}
+
+
+#crosshair {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: white;
+  transform: translate(-50%, -50%);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+#dialogue-ui{
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  z-index: 10;
+  font-family: sans-serif;
+}
+
+/* กล่องหลัก */
+#dialogue-box{
+  position: relative;
+  width: 520px;
+  background: #5a5a5a;
+  color: white;
+  padding: 18px 20px;
+  border-radius: 22px;
+}
+
+/* ชื่อ NPC */
+#dialogue-name{
+  font-weight: bold;
+  margin-bottom: 6px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* ข้อความ */
+#dialogue-text{
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* สามเหลี่ยมด้านล่าง */
+#dialogue-arrow{
+  position: absolute;
+  bottom: -12px;
+  left: 40px;
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 12px solid #5a5a5a;
+}
+
+/* ปุ่มตัวเลือก */
+#dialogue-choices{
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+#dialogue-choices button{
+  background: #6b6b6b;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 18px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+#dialogue-choices button:hover{
+  background: #7a7a7a;
+}
+
+/* แถวบน */
+.hud-top{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.hud-day{
+  opacity: 0.9;
+}
+
+.hud-time{
+  opacity: 0.8;
+}
+
+/* ค่าสถานะ */
+.hud-stats{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,0.08);
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+#hud{
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(6px);
+  padding: 12px;
+  border-radius: 12px;
+  color: white;
+  font-size: 13px;
+  min-width: 220px;
+}
+
+.hud-top{
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.hud-bar{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+/* ตัวหลอด */
+.bar{
+  flex: 1;
+  height: 10px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* ตัวที่เติม */
+.fill{
+  height: 100%;
+  width: 100%;
+  transition: width 0.3s;
+}
+
+/* สีแต่ละหลอด */
+.fill.food{
+  background: linear-gradient(90deg, #f4c27a, #e39a3b);
+}
+
+.fill.water{
+  background: linear-gradient(90deg, #5fd3ff, #2aa8ff);
+}
+
+.fill.energy{
+  background: linear-gradient(90deg, #4f6cff, #243bff);
+}
+
+.hud-money{
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  background: rgba(255,215,100,0.15);
+  border-radius: 10px;
+  font-weight: bold;
+  color: #ffd86b;
+  text-align: center;
+  box-shadow: inset 0 0 6px rgba(255,215,100,0.2);
+}
+
+.fill.stamina{
+  background: linear-gradient(90deg, #ffe66d, #ffb700);
+}
+
+
+#money-popup-container{
+  position: fixed;
+  top: 70px;
+  left: 160px; /* ขยับจาก HUD เงิน */
+  pointer-events: none;
+}
+
+.money-popup{
+  color: #4cff4c;
+  font-weight: bold;
+  font-size: 16px;
+  animation: floatUp 1.2s ease-out forwards;
+  text-shadow: 0 0 6px rgba(0,255,0,0.6);
+}
+
+@keyframes floatUp{
+  from{
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to{
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+.shop-ui{
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 360px;
+  max-height: 75vh;
+
+  background: linear-gradient(
+    180deg,
+    rgba(25,25,25,0.95),
+    rgba(10,10,10,0.95)
+  );
+
+  color: white;
+  padding: 20px;
+  border-radius: 18px;
+
+  display: flex;
+  flex-direction: column;
+
+  box-shadow:
+    0 25px 50px rgba(0,0,0,0.7),
+    inset 0 0 20px rgba(255,255,255,0.05);
+
+  z-index: 1000;
+}
+
+.shop-ui h2{
+  text-align: center;
+  margin: 0 0 14px 0;
+}
+
+
+.shop-ui.hidden{
+  display: none;
+}
+
+.shop-item{
+  background: rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 12px;
+  text-align: center;
+
+  transition: transform 0.15s, background 0.15s;
+}
+
+.shop-item:hover{
+  transform: translateY(-6px);
+  background: rgba(255,255,255,0.15);
+}
+
+.shop-item img{
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  margin-bottom: 6px;
+}
+
+.shop-name{
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.shop-desc{
+  font-size: 12px;
+  opacity: 0.8;
+  margin-bottom: 8px;
+}
+
+.shop-item button{
+  background: linear-gradient(90deg,#ffe66d,#ffb700);
+  border: none;
+  border-radius: 12px;
+  padding: 6px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+
+.shop-ui button{
+  cursor: pointer;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: black;
+}
+.shop-grid::-webkit-scrollbar{
+  width: 6px;
+}
+.shop-grid::-webkit-scrollbar-thumb{
+  background: rgba(255,255,255,0.25);
+  border-radius: 6px;
+}
+
+.shop-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+#gameCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+#gameCanvas.blur {
+  filter: blur(6px) brightness(0.85);
+}
+
+.inv-ui{
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  background: linear-gradient(
+    180deg,
+    rgba(20,20,20,0.95),
+    rgba(0,0,0,0.95)
+  );
+  color: white;
+  padding: 20px;
+  border-radius: 16px;
+  width: 320px;
+
+  max-height: 70vh;        /* 👈 ไม่ให้สูงเกินจอ */
+  display: flex;
+  flex-direction: column;
+
+  box-shadow:
+    0 20px 40px rgba(0,0,0,0.6),
+    inset 0 0 20px rgba(255,255,255,0.05);
+
+  z-index: 1000;
+}
+
+
+.inv-ui.hidden{
+  display: none;
+}
+
+.inv-item{
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.inv-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+
+  flex: 1;                 /* 👈 กินพื้นที่ที่เหลือ */
+  overflow-y: auto;        /* 👈 เลื่อนแทนทะลุ */
+  padding-right: 4px;
+}
+
+.shop-item button.disabled{
+  background: linear-gradient(90deg,#555,#333);
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+@keyframes shake{
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}
+
+.shake{
+  animation: shake 0.25s;
+}
+
+
+.inv-grid::-webkit-scrollbar{
+  width: 6px;
+}
+
+.inv-grid::-webkit-scrollbar-thumb{
+  background: rgba(255,255,255,0.25);
+  border-radius: 6px;
+}
+
+.inv-grid::-webkit-scrollbar-track{
+  background: transparent;
+}
+
+.inv-item{
+  background: rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.inv-item:hover{
+  transform: translateY(-4px);
+  background: rgba(255,255,255,0.15);
+}
+
+.inv-item img{
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  margin-bottom: 6px;
+}
+
+.inv-item .name{
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.inv-item button{
+  background: #ffd86b;
+  border: none;
+  border-radius: 10px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.shop-close{
+  margin-top: 14px;
+  padding: 8px;
+  border-radius: 14px;
+  border: none;
+  background: #555;
+  color: white;
+  cursor: pointer;
+}
+
+
+.inv-ui h2{
+  margin: 0 0 10px 0;
+  text-align: center;
+}
+
+.inv-ui > button{
+  margin-top: 12px;
+  background: #ffd86b;
+  border: none;
+  border-radius: 12px;
+  padding: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#shop-toast{
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  background: rgba(0,0,0,0.85);
+  color: #ff6b6b;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-weight: bold;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  z-index: 2000;
+}
+#shop-toast.show{
+  opacity: 1;
+}
+
+#vignette{
+  position: fixed;
+  inset: 0;
+  background: rgba(150,0,0,0.6);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 9998; /* สำคัญ */
+}
+
+
+#gameover{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+  z-index: 10000;
+}
+
+#gameover.show{
+  opacity: 1;
+}
+
+#gameover .title{
+  font-size: 72px;
+  font-weight: bold;
+  color: #ff3b3b;
+  letter-spacing: 4px;
+  margin-bottom: 16px;
+}
+
+#gameover .subtitle{
+  font-size: 28px;
+  color: #ddd;
+  opacity: 0.85;
+}

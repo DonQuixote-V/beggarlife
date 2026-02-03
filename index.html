@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Beggar Life</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="hud">
+  <div class="hud-top">
+    <span>Day <span id="day">1</span></span>
+    <span>⏰ <span id="time">08:00</span></span>
+  </div>
+
+  <div class="hud-money">
+    💰 <span id="money">0</span>
+  </div>
+
+  <div id="money-popup-container"></div>
+
+
+  <div class="hud-bar">
+    <span>🍞</span>
+    <div class="bar">
+      <div class="fill food" id="hunger-bar"></div>
+    </div>
+    <span id="hunger">100</span>
+  </div>
+
+  <div class="hud-bar">
+    <span>💧</span>
+    <div class="bar">
+      <div class="fill water" id="thirst-bar"></div>
+    </div>
+    <span id="thirst">100</span>
+  </div>
+
+  <div class="hud-bar">
+    <span>😴</span>
+    <div class="bar">
+      <div class="fill energy" id="energy-bar"></div>
+    </div>
+    <span id="energy">100</span>
+  </div>
+
+  <div class="hud-bar">
+  <span>⚡</span>
+  <div class="bar">
+    <div class="fill stamina" id="stamina-bar"></div>
+  </div>
+  <span id="stamina">100</span>
+</div>
+
+</div>
+
+
+
+
+
+<div id="crosshair"></div>
+
+
+<div id="hint">กด E เพื่อโต้ตอบ</div>
+<div id="dialog"></div>
+<div id="fade"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/loaders/GLTFLoader.js"></script>
+
+<script type="module" src="/systems/main.js"></script>
+
+<div id="dialogue-ui">
+  <div id="dialogue-box">
+    <div id="dialogue-name">PSYFOR</div>
+    <div id="dialogue-text">
+      Welcome to NAME! Let me show you how things work around here.
+    </div>
+    <div id="dialogue-arrow"></div>
+  </div>
+
+  <div id="dialogue-choices"></div>
+</div>
+
+<div id="shopUI" class="shop-ui hidden">
+  <h2>🛒 ร้านค้า</h2>
+
+  <div class="shop-grid">
+
+    <div class="shop-item">
+      <img src="/assets/icons/bread.png">
+      <div class="shop-name">ขนมปัง</div>
+      <div class="shop-desc">+10 ความอิ่ม</div>
+      <button onclick="tryBuy(this,'bread',5)">ซื้อ 5฿</button>
+    </div>
+
+    <div class="shop-item">
+      <img src="/assets/icons/water.png">
+      <div class="shop-name">น้ำดื่ม</div>
+      <div class="shop-desc">+10 ความกระหาย</div>
+      <button onclick="tryBuy(this,'water',5)">ซื้อ 5฿</button>
+    </div>
+
+  </div>
+
+  <button class="shop-close" onclick="closeShop()">ปิดร้าน</button>
+</div>
+
+
+
+<canvas id="gameCanvas"></canvas>
+
+<div id="inventoryUI" class="inv-ui hidden">
+  <h2>🎒 กระเป๋า</h2>
+  <div id="inventoryList" class="inv-grid"></div>
+  <button onclick="closeInventory()">ปิด</button>
+</div>
+
+<div id="shop-toast"></div>
+
+<div id="vignette"></div>
+
+<div id="gameover">
+  <div class="title">GAME OVER</div>
+  <div class="subtitle">ตายโง่ๆได้นะ</div>
+</div>
+
+
+</body>
+</html>

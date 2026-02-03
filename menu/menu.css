@@ -1,0 +1,59 @@
+body {
+  margin: 0;
+  background: #0b0b0b;
+  color: #eee;
+  font-family: "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+.game-title {
+  position: absolute;
+  top: 30px;
+  left: 40px;
+  font-size: 64px;
+  letter-spacing: 4px;
+}
+
+.howto {
+  position: absolute;
+  top: 140px;
+  left: 40px;
+  background: rgba(0,0,0,0.6);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.howto h2 {
+  margin-top: 0;
+}
+
+#startBtn {
+  position: absolute;
+  bottom: 60px;
+  left: 40px;
+  font-size: 24px;
+  padding: 12px 32px;
+  cursor: pointer;
+}
+
+#characterCanvas {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 45vw;
+  height: 100vh;
+}
+
+/* เอฟเฟกต์ fade */
+#fade {
+  position: fixed;
+  inset: 0;
+  background: black;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+  z-index: 999;
+}
+#fade.active {
+  opacity: 1;
+}

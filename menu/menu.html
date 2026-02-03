@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ghost Life</title>
+  <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+
+    <script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/examples/jsm/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+
+  <!-- เอฟเฟกต์ fade -->
+  <div id="fade"></div>
+
+  <!-- ชื่อเกม -->
+  <h1 class="game-title">Beggar LIFE</h1>
+
+  <!-- วิธีการเล่น -->
+  <div class="howto">
+    <h2>วิธีการเล่น</h2>
+    <ul>
+      <li><b>W A S D</b> : เดิน</li>
+      <li><b>Shift</b> : วิ่ง</li>
+      <li><b>E</b> : โต้ตอบ</li>
+      <li><b>B</b> : กระเป๋า</li>
+      <li><b>G</b> : กลับบ้าน</li>
+      <li><b>Q</b> : ร้านค้า</li>
+      <li><b>Esc</b> : เมนู</li>
+    </ul>
+  </div>
+  
+
+  <!-- ปุ่ม -->
+  <button id="startBtn">เริ่มเกม</button>
+
+  <!-- ฉากตัวละคร -->
+  <canvas id="characterCanvas"></canvas>
+
+  <script type="module" src="menu.js"></script>
+<script type="module" src="./menuScene.js"></script>
+
+
+</body>
+</html>
